@@ -17,6 +17,7 @@ const CONFIG = {
    url:   Behance case study link. Leave "" and the card won't be a link.
    position (optional): which part of the image stays visible when it's
           cropped to the 16:10 card, e.g. "center top". Default "center".
+   tags (optional): small labels shown under the description.
    --------------------------------------------------------- */
 const PROJECTS = [
   {
@@ -25,29 +26,43 @@ const PROJECTS = [
     image: "assets/images/gym-agent.jpg",
     alt: "GymAgent case study cover: a laptop showing the gym owner's dashboard and attention queue",
     position: "center top",
-    url: "", // [ADD: Behance link]
+    tags: ["Web app"],
+    url: "https://www.behance.net/gallery/259997417/GymAgent-Human-Centred-Agentic-AI-for-Gym-Management",
   },
   {
     title: "BookBuddy",
     description: "A book club app with an AI assistant, feed, clubs and meetups.",
     image: "assets/images/bookbuddy.jpg",
     alt: "BookBuddy case study cover: two phones showing the app's home screen and a book club page",
-    url: "", // [ADD: Behance link]
+    tags: ["Mobile app"],
+    url: "https://www.behance.net/gallery/259996441/Bookbuddy",
   },
   {
-    title: "Solytics",
-    description: "UX for an enterprise governance product.",
-    image: "assets/images/solytics.jpg",
-    alt: "Solytics case study cover",
-    url: "", // [ADD: Behance link]
+    title: "TING Website Redesign",
+    description: "A website redesign for a design and creative agency.",
+    image: "assets/images/ting.jpg",
+    alt: "TING website redesign cover: a laptop showing the agency's new homepage",
+    tags: ["Website redesign"],
+    url: "https://www.behance.net/gallery/221951869/TING-Website-Redesign",
   },
   {
     title: "BetterAlt",
     description: "Internship work: landing and product page redesigns.",
     image: "assets/images/betteralt.jpg",
     alt: "BetterAlt internship work cover with wireframe phone screens",
-    url: "", // [ADD: Behance link]
+    tags: ["Internship"],
+    url: "https://www.behance.net/gallery/229043563/BetterAlt-UXUI-Internship-Work",
   },
+  /* Hidden for now. Remove the comment markers to show it again
+     (and add assets/images/solytics.jpg + a Behance url).
+  {
+    title: "Solytics",
+    description: "UX for an enterprise governance product.",
+    image: "assets/images/solytics.jpg",
+    alt: "Solytics case study cover",
+    url: "",
+  },
+  */
 ];
 
 /* ---------------------------------------------------------
@@ -190,6 +205,9 @@ function renderProjects() {
       thumb,
       el("h3", { class: "card-title" }, project.title),
       el("p", { class: "card-desc" }, project.description),
+      project.tags && project.tags.length
+        ? el("ul", { class: "tags card-tags", "aria-label": "Tags" }, project.tags.map((t) => el("li", { class: "tag" }, t)))
+        : null,
     ];
 
     const hasLink = /^https?:\/\//.test(project.url || "");
@@ -224,7 +242,8 @@ function renderExperience() {
     if (months) totalMonths += months;
     else missingStart = true;
 
-    const dates = `${formatYM(r.start, "[ADD start]")} – ${r.end ? formatYM(r.end) : "Present"}`;
+    const endText = r.end ? formatYM(r.end) : "Present";
+    const dates = r.start ? `${formatYM(r.start)} – ${endText}` : endText;
 
     list.append(
       el("li", { class: "item" }, [
@@ -248,9 +267,9 @@ function renderExperience() {
     );
   });
 
-  // Section sub-label, e.g. "1.5 yrs". Shows a reminder until every start date is filled in.
+  // Section sub-label, e.g. "1.5 yrs". Left blank if any role is missing a start date.
   const total = $("#experience-total");
-  if (total) total.textContent = missingStart ? "[ADD start dates]" : formatTotal(totalMonths);
+  if (total) total.textContent = missingStart ? "" : formatTotal(totalMonths);
 }
 
 /* ---------- Render: Education ---------- */
@@ -368,6 +387,15 @@ function setupClock() {
   });
 }
 
+/* ---------- CV button: only shown once assets/resume.pdf exists ---------- */
+function setupCvLink() {
+  const link = $("[data-cv-link]");
+  if (!link || !window.fetch) return;
+  fetch(link.getAttribute("href"), { method: "HEAD", cache: "no-store" })
+    .then((res) => { if (res.ok) link.hidden = false; })
+    .catch(() => { /* missing file or opened from disk: keep it hidden */ });
+}
+
 /* ---------- Theme toggle (dark default, choice saved in localStorage) ----------
    The initial theme is applied by the inline script in <head> to avoid a flash. */
 function setupThemeToggle() {
@@ -441,6 +469,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTools();
   setupEmail();
   setupClock();
+  setupCvLink();
   setupThemeToggle();
   setupReveal();
 

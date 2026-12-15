@@ -116,8 +116,9 @@
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span class="btn-label" data-label="Copy email">Copy email</span>
               </button>
-              <!-- EDIT: drop your CV at assets/resume.pdf -->
-              <a class="btn btn--secondary" href="assets/resume.pdf" target="_blank" rel="noopener">View CV</a>
+              <!-- CV button: hidden until assets/resume.pdf exists. Once you add the file,
+                   the button appears automatically on the live site (js/main.js checks for it). -->
+              <a class="btn btn--secondary" href="assets/resume.pdf" target="_blank" rel="noopener" data-cv-link hidden>View CV</a>
             </div>
             <div class="actions-social">
               <!-- EDIT: your LinkedIn and Behance URLs -->
@@ -210,7 +211,7 @@
           <!-- EDIT: contact invitation -->
           <p class="contact-lead">Hiring for a UX role, or working on a fintech or AI product? I'd like to hear from you.</p>
           <div class="email-box">
-            <a class="email-text" href="#" data-email-link><span data-email>jyotilkamble23@gmail.com</span></a>
+            <a class="email-text" href="mailto:jyotilkamble23@gmail.com" data-email-link><span data-email>jyotilkamble23@gmail.com</span></a>
             <button type="button" class="btn btn--secondary btn--copy" data-copy-email>
               <span class="btn-label" data-label="Copy">Copy</span>
             </button>

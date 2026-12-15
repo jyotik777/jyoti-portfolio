@@ -50,17 +50,8 @@ In `js/main.js`, add an object to `ROLES`. Use `"YYYY-MM"` dates; set `end: ""` 
 
 **GitHub Pages:** create a repository, upload these files to the root (keep the folders), then go to *Settings → Pages → Deploy from a branch → `main` / root*. The site appears at `https://<username>.github.io/<repo>/`. All paths are relative, so it works under that sub-path.
 
-## Placeholders still to fill in
-Search the project for `[ADD` to find them all.
-
-**index.html**
-- [ ] Site URL + OG image (commented-out `og:url` / `og:image`)
-- [ ] Footer "Last updated" date: change it whenever you update the site
-
-**js/main.js**
-- [ ] Behance links for all four projects (`url`)
-
-**assets**
-- [ ] `resume.pdf`
-- [ ] `images/solytics.jpg` (the other three thumbnails are in place)
-- [ ] (optional) `images/og-image.jpg`
+## Hidden for now (bring back later)
+- [ ] **View CV button:** add `assets/resume.pdf`. The button then appears automatically on the live site, with no code change. It stays hidden when you open `index.html` straight from disk.
+- [ ] **Solytics project card:** commented out at the end of `PROJECTS` in `js/main.js`. To bring it back, add `assets/images/solytics.jpg` and a Behance `url`, then remove the `/* … */` markers.
+- [ ] **LinkedIn preview image:** in `index.html`, uncomment `og:url` / `og:image` and set your live site URL (e.g. `https://jyotik777.github.io/jyoti-portfolio/`). Add a 1200×630 `assets/images/og-image.jpg`.
+- [ ] Footer "Last updated" date: change it whenever you update the site.
