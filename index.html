@@ -24,15 +24,27 @@
     })();
   </script>
 
-  <!-- Open Graph (LinkedIn / social previews) -->
+  <!-- SITE_URL: https://jyoti-portfolio-bay.vercel.app/
+       Social crawlers don't run JavaScript, so the URL is written out in full in each tag below.
+       If the live address changes, search this file for "jyoti-portfolio-bay.vercel.app" and replace it. -->
+  <link rel="canonical" href="https://jyoti-portfolio-bay.vercel.app/">
+
+  <!-- Open Graph (LinkedIn, WhatsApp, Slack previews) -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jyoti Kamble">
+  <meta property="og:url" content="https://jyoti-portfolio-bay.vercel.app/">
   <meta property="og:title" content="Jyoti Kamble · UX designer, fintech &amp; AI">
   <meta property="og:description" content="UX designer based in Mumbai, focused on fintech and AI products. Open to new roles.">
-  <!-- EDIT: once the site is live, uncomment these two lines and use FULL absolute URLs.
-       A 1200×630 image works best for LinkedIn. -->
-  <!-- <meta property="og:url" content="https://[ADD-your-site-url]/"> -->
-  <!-- <meta property="og:image" content="https://[ADD-your-site-url]/assets/images/og-image.jpg"> -->
-  <meta name="twitter:card" content="summary_large_image">
+  <!-- EDIT: preview image. Add a 1200×630 assets/images/og-image.jpg, then uncomment the
+       three lines below and change twitter:card further down to "summary_large_image". -->
+  <!-- <meta property="og:image" content="https://jyoti-portfolio-bay.vercel.app/assets/images/og-image.jpg"> -->
+  <!-- <meta property="og:image:width" content="1200"> -->
+  <!-- <meta property="og:image:height" content="630"> -->
+
+  <!-- Twitter / X previews ("summary" = small card; switch to "summary_large_image" once og:image is on) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Jyoti Kamble · UX designer, fintech &amp; AI">
+  <meta name="twitter:description" content="UX designer based in Mumbai, focused on fintech and AI products. Open to new roles.">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
