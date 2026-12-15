@@ -9,6 +9,10 @@
 const CONFIG = {
   // Your email: used by both "Copy email" buttons and the contact box.
   email: "jyotilkamble23@gmail.com",
+
+  // Your resume (Google Drive). Used by the "View resume" button.
+  // Paste any Drive share link: /edit, /preview or ?usp=sharing are cleaned to the /view version.
+  resumeUrl: "https://drive.google.com/file/d/1-FM5QAoyYQeI8RtCj4347YHEscPe-KQy/view",
 };
 
 /* ---------------------------------------------------------
@@ -387,13 +391,24 @@ function setupClock() {
   });
 }
 
-/* ---------- CV button: only shown once assets/resume.pdf exists ---------- */
-function setupCvLink() {
-  const link = $("[data-cv-link]");
-  if (!link || !window.fetch) return;
-  fetch(link.getAttribute("href"), { method: "HEAD", cache: "no-store" })
-    .then((res) => { if (res.ok) link.hidden = false; })
-    .catch(() => { /* missing file or opened from disk: keep it hidden */ });
+/* ---------- Resume link(s): every [data-resume-link] uses CONFIG.resumeUrl ---------- */
+/** Turns a Google Drive file link into its clean ".../view" form (drops /edit, /preview, ?usp=...). */
+function cleanDriveUrl(url) {
+  const match = /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/.exec(url || "");
+  return match ? `https://drive.google.com/file/d/${match[1]}/view` : url;
+}
+
+function setupResumeLinks() {
+  const url = cleanDriveUrl(CONFIG.resumeUrl);
+  document.querySelectorAll("[data-resume-link]").forEach((link) => {
+    if (!url) {
+      link.hidden = true; // no resume set: hide rather than show a dead button
+      return;
+    }
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  });
 }
 
 /* ---------- Theme toggle (dark default, choice saved in localStorage) ----------
@@ -469,7 +484,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTools();
   setupEmail();
   setupClock();
-  setupCvLink();
+  setupResumeLinks();
   setupThemeToggle();
   setupReveal();
 

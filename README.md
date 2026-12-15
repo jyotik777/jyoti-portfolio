@@ -8,13 +8,14 @@ css/styles.css      all styling; colours, fonts and sizes are tokens at the top 
 js/main.js          data you edit (email, projects, roles, education, tools) + site logic
 assets/favicon.svg  "J" on the gradient
 assets/images/      project thumbnails
-assets/resume.pdf   your CV (add this file)
 ```
+Your resume isn't stored in the project. It's a Google Drive link set in `js/main.js` (see below).
 
 ## Editing text
 - **Hero intro, About, Contact text, name, footer:** edit `index.html` and look for `<!-- EDIT: ... -->` comments. The orange underline goes on whatever you wrap in `<mark class="hl">…</mark>`.
 - **Your name and headline** appear in `<title>`, the `og:` / `twitter:` preview tags, the `<h1>` and the footer. If you change them, update them in all of those places.
 - **Email:** edit `CONFIG.email` at the top of `js/main.js`.
+- **Resume:** edit `CONFIG.resumeUrl` at the top of `js/main.js`. Every "View resume" link on the page uses it.
 - **LinkedIn / Behance buttons:** change the two `href` values next to the `<!-- EDIT: your LinkedIn and Behance URLs -->` comment.
 - **Colours/fonts:** edit the tokens at the top of `css/styles.css`. `:root` holds the dark theme (the default); `:root[data-theme="light"]` holds the light theme.
 - **Themes:** visitors switch with the sun/moon button in the top bar. Their choice is saved in their browser; first-time visitors always get dark. In light mode, orange *text* uses `--accent-text` (#C2410C) and the green pill text uses `--success-text` (#166534). The brighter #E8590C and #16A34A would fail WCAG AA contrast as small text on a light background.
@@ -40,9 +41,13 @@ In `js/main.js`, add an object to `ROLES`. Use `"YYYY-MM"` dates; set `end: ""` 
 { group: "AI", items: ["Claude", "ChatGPT"] },
 ```
 
-## Images and CV
-- Put thumbnails in `assets/images/` and set each project's `image` path in `PROJECTS` (currently `gym-agent.jpg`, `bookbuddy.jpg`, `solytics.jpg` and `betteralt.jpg`). Cards crop images to 16:10, so a 1600×1000 image fits exactly. For other shapes, add `position: "center top"` (or similar) to a project to choose which part stays visible. Compress images first (e.g. squoosh.app); under ~200 KB each keeps the site fast. A tinted placeholder shows until an image exists.
-- Put your CV at `assets/resume.pdf`.
+## Images and resume
+- Put thumbnails in `assets/images/` and set each project's `image` path in `PROJECTS` (currently `gym-agent.jpg`, `bookbuddy.jpg`, `ting.jpg` and `betteralt.jpg`). Cards crop images to 16:10, so a 1600×1000 image fits exactly. For other shapes, add `position: "center top"` (or similar) to a project to choose which part stays visible. Compress images first (e.g. squoosh.app); under ~200 KB each keeps the site fast. A tinted placeholder shows until an image exists.
+- **Resume (Google Drive):** the "View resume" button in the hero opens `CONFIG.resumeUrl` in a new tab.
+  - **To update the resume itself:** in Drive, right-click the file → *File information → Manage versions → Upload new version*. The link stays the same, so the site needs no change.
+  - **To point at a different file:** paste its share link into `resumeUrl`. Links ending in `/edit`, `/preview` or `?usp=sharing` are cleaned to the `/view` form automatically.
+  - **Sharing:** the file must be shared as *Anyone with the link → Viewer*, or recruiters will see "Request access".
+  - **Hiding the button:** set `resumeUrl: ""`.
 - For a preview image on LinkedIn etc., add a 1200×630 `assets/images/og-image.jpg`. Then uncomment the three `og:image` lines in `index.html` and change `twitter:card` to `summary_large_image`.
 
 ## Deploy
@@ -59,7 +64,6 @@ Check deploys in the Vercel dashboard → your project → *Deployments*. The si
 **Link previews:** after changing the preview tags, use LinkedIn's Post Inspector (linkedin.com/post-inspector) to refresh LinkedIn's cached preview.
 
 ## Hidden for now (bring back later)
-- [ ] **View CV button:** add `assets/resume.pdf`. The button then appears automatically on the live site, with no code change. It stays hidden when you open `index.html` straight from disk.
 - [ ] **Solytics project card:** commented out at the end of `PROJECTS` in `js/main.js`. To bring it back, add `assets/images/solytics.jpg` and a Behance `url`, then remove the `/* … */` markers.
 - [ ] **Link preview image:** add a 1200×630 `assets/images/og-image.jpg`, uncomment the three `og:image` lines in `index.html`, and set `twitter:card` to `summary_large_image`. The URL and title tags are already on.
 - [ ] Footer "Last updated" date: change it whenever you update the site.

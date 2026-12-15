@@ -128,9 +128,9 @@
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span class="btn-label" data-label="Copy email">Copy email</span>
               </button>
-              <!-- CV button: hidden until assets/resume.pdf exists. Once you add the file,
-                   the button appears automatically on the live site (js/main.js checks for it). -->
-              <a class="btn btn--secondary" href="assets/resume.pdf" target="_blank" rel="noopener" data-cv-link hidden>View CV</a>
+              <!-- Resume button: the link comes from CONFIG.resumeUrl in js/main.js.
+                   The href here is a fallback for visitors without JavaScript. -->
+              <a class="btn btn--secondary" href="https://drive.google.com/file/d/1-FM5QAoyYQeI8RtCj4347YHEscPe-KQy/view" target="_blank" rel="noopener noreferrer" data-resume-link>View resume</a>
             </div>
             <div class="actions-social">
               <!-- EDIT: your LinkedIn and Behance URLs -->
