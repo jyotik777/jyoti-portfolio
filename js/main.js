@@ -1,0 +1,449 @@
+/* =========================================================
+   Jyoti — UX portfolio · main.js
+   No libraries. Edit the data blocks below to update the site.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. CONFIG — things you'll change most often
+   --------------------------------------------------------- */
+const CONFIG = {
+  // Your email: used by both "Copy email" buttons and the contact box.
+  email: "jyotilkamble23@gmail.com",
+};
+
+/* ---------------------------------------------------------
+   2. PROJECTS — one object per card, shown in this order.
+   image: path inside assets/images/ (a tinted box shows if missing)
+   url:   Behance case study link. Leave "" and the card won't be a link.
+   position (optional): which part of the image stays visible when it's
+          cropped to the 16:10 card, e.g. "center top". Default "center".
+   --------------------------------------------------------- */
+const PROJECTS = [
+  {
+    title: "Gym agent",
+    description: "Master's thesis: an agentic AI tool for non-technical users.",
+    image: "assets/images/gym-agent.jpg",
+    alt: "GymAgent case study cover: a laptop showing the gym owner's dashboard and attention queue",
+    position: "center top",
+    url: "", // [ADD: Behance link]
+  },
+  {
+    title: "BookBuddy",
+    description: "A book club app with an AI assistant, feed, clubs and meetups.",
+    image: "assets/images/bookbuddy.jpg",
+    alt: "BookBuddy case study cover: two phones showing the app's home screen and a book club page",
+    url: "", // [ADD: Behance link]
+  },
+  {
+    title: "Solytics",
+    description: "UX for an enterprise governance product.",
+    image: "assets/images/solytics.jpg",
+    alt: "Solytics case study cover",
+    url: "", // [ADD: Behance link]
+  },
+  {
+    title: "BetterAlt",
+    description: "Internship work: landing and product page redesigns.",
+    image: "assets/images/betteralt.jpg",
+    alt: "BetterAlt internship work cover with wireframe phone screens",
+    url: "", // [ADD: Behance link]
+  },
+];
+
+/* ---------------------------------------------------------
+   3. ROLES — experience. Dates are "YYYY-MM".
+   end: "" means "Present". start: "" shows a placeholder.
+   Sorted newest first automatically.
+   --------------------------------------------------------- */
+const ROLES = [
+  {
+    role: "UX Design Consultant",
+    company: "Solytics Partners",
+    start: "2025-09",
+    end: "2026-02",
+    description: "Wireframes, prototypes and high-fidelity UI for enterprise fintech platforms, including dashboards for risk analytics, AML screening and fraud monitoring. Contributed to the design system.",
+    tags: ["Fintech", "Enterprise", "Design systems"],
+  },
+  {
+    role: "Freelance UX Designer",
+    company: "Salon booking app",
+    start: "2025-03",
+    end: "2025-06",
+    description: "A role-based Android app for customers, barbers and owners. Refined the client's wireframes through UX research and delivered high-fidelity designs in Figma.",
+    tags: ["Mobile", "Freelance", "Figma"],
+  },
+  {
+    role: "UX Design Intern",
+    company: "BetterAlt",
+    start: "2024-11",
+    end: "2025-02",
+    description: "Redesigned landing pages, improving user engagement by 20%, and designed product pages for marketing campaigns. Supported a website redesign for the Indian market.",
+    tags: ["Web", "Landing pages", "Internship"],
+  },
+  {
+    role: "UX Design Intern",
+    company: "Bombay Tone LLP",
+    start: "2023-08",
+    end: "2023-11",
+    description: "Supported UX research, including competitive analysis and flow development, and redesigned website pages based on the findings.",
+    tags: ["Research", "Web", "Internship"],
+  },
+];
+
+/* ---------------------------------------------------------
+   4. EDUCATION + TOOLS
+   --------------------------------------------------------- */
+const EDUCATION = [
+  { title: "MA UX Design",                  org: "Norwich University of the Arts", start: "2025-07", end: "2026-11" },
+  { title: "Bachelor of Arts",              org: "Ramnarain Ruia College",         start: "",        end: "2022-06" },
+];
+
+// Tools, grouped. Each group gets a small heading and a row of tags.
+const TOOLS = [
+  { group: "Design & Prototyping",     items: ["Figma", "FigJam", "Framer", "Lovable", "Canva", "Illustrator", "Photoshop", "After Effects", "Premiere Pro"] },
+  { group: "AI",                       items: ["Claude", "ChatGPT", "Figma Make"] },
+  { group: "Research & Collaboration", items: ["Miro", "Jira", "Microsoft Teams"] },
+];
+
+/* =========================================================
+   Below here is site logic. You shouldn't need to edit it.
+   ========================================================= */
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const $ = (sel, root = document) => root.querySelector(sel);
+
+/** Tiny element builder: el("p", { class: "x" }, "text" | Node | [children]) */
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value === null || value === undefined || value === false) continue;
+    node.setAttribute(key, value);
+  }
+  [].concat(children).forEach((child) => {
+    if (child === null || child === undefined || child === "") return;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  });
+  return node;
+}
+
+/* ---------- Date helpers ---------- */
+function parseYM(ym) {
+  if (!ym) return null;
+  const [y, m] = ym.split("-").map(Number);
+  return y && m ? { y, m } : null;
+}
+function nowYM() {
+  const d = new Date();
+  return { y: d.getFullYear(), m: d.getMonth() + 1 };
+}
+function formatYM(ym, fallback) {
+  const d = parseYM(ym);
+  return d ? `${MONTHS[d.m - 1]} ${d.y}` : fallback;
+}
+/** Months between two dates, counting both start and end months (LinkedIn-style). */
+function monthsBetween(start, end) {
+  const s = parseYM(start);
+  const e = parseYM(end) || nowYM();
+  if (!s) return null;
+  return Math.max(1, (e.y - s.y) * 12 + (e.m - s.m) + 1);
+}
+function formatDuration(months) {
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  const parts = [];
+  if (y) parts.push(`${y} yr${y > 1 ? "s" : ""}`);
+  if (m) parts.push(`${m} mo`);
+  return parts.join(" ");
+}
+function formatTotal(months) {
+  if (months < 12) return `${months} mo`;
+  const years = Math.round((months / 12) * 2) / 2; // nearest half year
+  return `${years} yr${years === 1 ? "" : "s"}`;
+}
+
+/* ---------- Render: Projects ---------- */
+function renderProjects() {
+  const grid = $("#work-grid");
+  if (!grid) return;
+
+  PROJECTS.forEach((project) => {
+    const thumb = el("div", { class: "card-thumb" }, [
+      el("span", { class: "card-thumb-fallback", "aria-hidden": "true" }, project.title),
+    ]);
+
+    if (project.image) {
+      const img = el("img", {
+        alt: project.alt || project.title,
+        loading: "lazy",
+        decoding: "async",
+        width: "1600",
+        height: "1000",
+      });
+      // If the image is missing, remove it so the tinted placeholder shows.
+      img.addEventListener("error", () => img.remove(), { once: true });
+      if (project.position) img.style.objectPosition = project.position;
+      img.src = project.image;
+      thumb.append(img);
+    }
+
+    const body = [
+      thumb,
+      el("h3", { class: "card-title" }, project.title),
+      el("p", { class: "card-desc" }, project.description),
+    ];
+
+    const hasLink = /^https?:\/\//.test(project.url || "");
+    const card = hasLink
+      ? el("a", { class: "card", href: project.url, target: "_blank", rel: "noopener" }, [
+          ...body,
+          el("span", { class: "sr-only" }, " (opens Behance case study in a new tab)"),
+        ])
+      : el("div", { class: "card" }, body);
+
+    grid.append(el("li", {}, card));
+  });
+}
+
+/* ---------- Render: Experience ---------- */
+function renderExperience() {
+  const list = $("#experience-list");
+  if (!list) return;
+
+  // Newest first: sort by end date (Present = now), then by start date.
+  const sortKey = (r) => {
+    const e = parseYM(r.end) || nowYM();
+    return e.y * 12 + e.m;
+  };
+  const roles = [...ROLES].sort((a, b) => sortKey(b) - sortKey(a));
+
+  let totalMonths = 0;
+  let missingStart = false;
+
+  roles.forEach((r) => {
+    const months = monthsBetween(r.start, r.end);
+    if (months) totalMonths += months;
+    else missingStart = true;
+
+    const dates = `${formatYM(r.start, "[ADD start]")} – ${r.end ? formatYM(r.end) : "Present"}`;
+
+    list.append(
+      el("li", { class: "item" }, [
+        el("div", { class: "item-head" }, [
+          el("h3", { class: "item-title" }, [
+            r.role,
+            el("span", { class: "sep", "aria-hidden": "true" }, "·"),
+            el("span", { class: "sr-only" }, " at "),
+            el("span", { class: "org" }, r.company),
+          ]),
+          el("p", { class: "item-dates" }, [
+            el("span", {}, dates),
+            months ? el("span", { class: "item-duration" }, formatDuration(months)) : null,
+          ]),
+        ]),
+        r.description ? el("p", { class: "item-desc" }, r.description) : null,
+        r.tags && r.tags.length
+          ? el("ul", { class: "tags", "aria-label": "Tags" }, r.tags.map((t) => el("li", { class: "tag" }, t)))
+          : null,
+      ])
+    );
+  });
+
+  // Section sub-label, e.g. "1.5 yrs". Shows a reminder until every start date is filled in.
+  const total = $("#experience-total");
+  if (total) total.textContent = missingStart ? "[ADD start dates]" : formatTotal(totalMonths);
+}
+
+/* ---------- Render: Education ---------- */
+function renderEducation() {
+  const list = $("#education-list");
+  if (!list) return;
+
+  EDUCATION.forEach((e) => {
+    const dates = e.start ? `${formatYM(e.start)} – ${formatYM(e.end)}` : formatYM(e.end, "");
+    list.append(
+      el("li", { class: "item" }, [
+        el("div", { class: "item-head" }, [
+          el("h3", { class: "item-title" }, [
+            e.title,
+            el("span", { class: "sep", "aria-hidden": "true" }, "·"),
+            el("span", { class: "sr-only" }, ", "),
+            el("span", { class: "org" }, e.org),
+          ]),
+          el("p", { class: "item-dates" }, el("span", {}, dates)),
+        ]),
+      ])
+    );
+  });
+}
+
+/* ---------- Render: Tools ---------- */
+function renderTools() {
+  const list = $("#tools-list");
+  if (!list) return;
+  TOOLS.forEach(({ group, items }) => {
+    list.append(
+      el("div", { class: "tool-group" }, [
+        el("h3", { class: "tool-group-title" }, group),
+        el("ul", { class: "tags" }, items.map((tool) => el("li", { class: "tag" }, tool))),
+      ])
+    );
+  });
+}
+
+/* ---------- Email: fill + copy ---------- */
+function setupEmail() {
+  document.querySelectorAll("[data-email]").forEach((node) => (node.textContent = CONFIG.email));
+  document.querySelectorAll("[data-email-link]").forEach((a) => (a.href = `mailto:${CONFIG.email}`));
+
+  const live = $("#live-region");
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    // Older browsers / non-secure contexts
+    const ta = el("textarea", { readonly: "", style: "position:fixed;top:-1000px;opacity:0" });
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    if (!ok) throw new Error("copy failed");
+  }
+
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    const label = btn.querySelector(".btn-label");
+    let timer;
+
+    btn.addEventListener("click", async () => {
+      try {
+        await copyText(CONFIG.email);
+      } catch {
+        window.location.href = `mailto:${CONFIG.email}`; // fallback: open mail app
+        return;
+      }
+      btn.classList.add("is-copied");
+      if (label) label.textContent = "Copied";
+      if (live) live.textContent = "Email copied to clipboard";
+
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.classList.remove("is-copied");
+        if (label) label.textContent = label.dataset.label;
+        if (live) live.textContent = "";
+      }, 2000);
+    });
+  });
+}
+
+/* ---------- Live IST clock ---------- */
+function setupClock() {
+  const node = $("#local-time");
+  if (!node) return;
+
+  const fmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+
+  const tick = () => {
+    const now = new Date();
+    node.textContent = fmt.format(now);
+    node.dateTime = now.toISOString();
+  };
+
+  tick();
+  // Align updates to the start of each minute.
+  const msToNextMinute = 60000 - (Date.now() % 60000);
+  setTimeout(() => {
+    tick();
+    setInterval(tick, 60000);
+  }, msToNextMinute);
+  // Catch up when a background tab becomes visible again.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) tick();
+  });
+}
+
+/* ---------- Theme toggle (dark default, choice saved in localStorage) ----------
+   The initial theme is applied by the inline script in <head> to avoid a flash. */
+function setupThemeToggle() {
+  const btn = $("#theme-toggle");
+  if (!btn) return;
+  const root = document.documentElement;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let fadeTimer;
+
+  const syncButton = () => {
+    const isLight = root.getAttribute("data-theme") === "light";
+    btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+  };
+
+  btn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+
+    // Brief colour fade between themes (skipped for reduced motion)
+    if (!reduce.matches) {
+      root.classList.add("theme-fade");
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => root.classList.remove("theme-fade"), 250);
+    }
+
+    root.setAttribute("data-theme", next);
+    if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#FAFAF9" : "#0E0E10");
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {
+      /* storage blocked (private mode etc.): theme still switches for this visit */
+    }
+    syncButton();
+  });
+
+  syncButton();
+}
+
+/* ---------- Reveal on scroll ---------- */
+function setupReveal() {
+  const items = document.querySelectorAll(".reveal");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach((item) => item.classList.add("is-in"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      let i = 0;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.style.setProperty("--reveal-delay", `${i * 60}ms`);
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target); // run once
+        i += 1;
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+  );
+
+  items.forEach((item) => observer.observe(item));
+}
+
+/* ---------- Init ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  renderProjects();
+  renderExperience();
+  renderEducation();
+  renderTools();
+  setupEmail();
+  setupClock();
+  setupThemeToggle();
+  setupReveal();
+
+  const year = $("#year");
+  if (year) year.textContent = new Date().getFullYear();
+});

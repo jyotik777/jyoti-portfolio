@@ -1,0 +1,66 @@
+# Jyoti — UX portfolio
+
+This is a one-page portfolio built with plain HTML, CSS and JavaScript. It has no build step and no dependencies. It works when you open `index.html` directly and when it's hosted on Netlify or GitHub Pages.
+
+```
+index.html          page structure + static text (hero, about, contact, footer)
+css/styles.css      all styling; colours, fonts and sizes are tokens at the top (:root)
+js/main.js          data you edit (email, projects, roles, education, tools) + site logic
+assets/favicon.svg  "J" on the gradient
+assets/images/      project thumbnails
+assets/resume.pdf   your CV (add this file)
+```
+
+## Editing text
+- **Hero intro, About, Contact text, name, footer:** edit `index.html` and look for `<!-- EDIT: ... -->` comments. The orange underline goes on whatever you wrap in `<mark class="hl">…</mark>`.
+- **Your name** appears in `<title>`, the two `og:` tags, the `<h1>` and the footer. Search for `[ADD surname]` and replace it everywhere.
+- **Email:** edit `CONFIG.email` at the top of `js/main.js`.
+- **LinkedIn / Behance buttons:** change the two `href` values next to the `<!-- EDIT: your LinkedIn and Behance URLs -->` comment.
+- **Colours/fonts:** edit the tokens at the top of `css/styles.css`. `:root` holds the dark theme (the default); `:root[data-theme="light"]` holds the light theme.
+- **Themes:** visitors switch with the sun/moon button in the top bar. Their choice is saved in their browser; first-time visitors always get dark. In light mode, orange *text* uses `--accent-text` (#C2410C) and the green pill text uses `--success-text` (#166534). The brighter #E8590C and #16A34A would fail WCAG AA contrast as small text on a light background.
+
+## Add, remove or reorder a project
+In `js/main.js`, edit the `PROJECTS` array. Each card is one object:
+```js
+{
+  title: "Project name",
+  description: "One short line.",
+  image: "assets/images/my-project.jpg",
+  alt: "What the image shows",
+  url: "https://www.behance.net/gallery/…",   // leave "" and the card won't be a link
+},
+```
+Cards appear in array order.
+
+## Add a role
+In `js/main.js`, add an object to `ROLES`. Use `"YYYY-MM"` dates; set `end: ""` for a current role (it shows "Present"). The roles sort newest first automatically. Durations (e.g. "1 yr 2 mo") and the total in the section label are calculated for you. Both the start and end months count toward the duration. The total adds up all roles, so overlapping roles are counted twice.
+
+`EDUCATION` works the same way, just below `ROLES`. `TOOLS` is a list of groups; each group has a heading and a list of items:
+```js
+{ group: "AI", items: ["Claude", "ChatGPT"] },
+```
+
+## Images and CV
+- Put thumbnails in `assets/images/` and set each project's `image` path in `PROJECTS` (currently `gym-agent.jpg`, `bookbuddy.jpg`, `solytics.jpg` and `betteralt.jpg`). Cards crop images to 16:10, so a 1600×1000 image fits exactly. For other shapes, add `position: "center top"` (or similar) to a project to choose which part stays visible. Compress images first (e.g. squoosh.app); under ~200 KB each keeps the site fast. A tinted placeholder shows until an image exists.
+- Put your CV at `assets/resume.pdf`.
+- For LinkedIn previews, add a 1200×630 `assets/images/og-image.jpg`. Once the site is live, uncomment the `og:url` / `og:image` lines in `index.html` and fill in your full site URL.
+
+## Deploy
+**Netlify (drag and drop):** go to app.netlify.com → *Add new site* → *Deploy manually* → drag this whole folder onto the page. You can rename the site under *Site configuration*.
+
+**GitHub Pages:** create a repository, upload these files to the root (keep the folders), then go to *Settings → Pages → Deploy from a branch → `main` / root*. The site appears at `https://<username>.github.io/<repo>/`. All paths are relative, so it works under that sub-path.
+
+## Placeholders still to fill in
+Search the project for `[ADD` to find them all.
+
+**index.html**
+- [ ] Site URL + OG image (commented-out `og:url` / `og:image`)
+- [ ] Footer "Last updated" date: change it whenever you update the site
+
+**js/main.js**
+- [ ] Behance links for all four projects (`url`)
+
+**assets**
+- [ ] `resume.pdf`
+- [ ] `images/solytics.jpg` (the other three thumbnails are in place)
+- [ ] (optional) `images/og-image.jpg`

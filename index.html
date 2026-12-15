@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- EDIT: page title + description (shown in Google results and link previews) -->
+  <title>Jyoti Kamble · UX designer, fintech &amp; AI</title>
+  <meta name="description" content="Jyoti Kamble is a UX designer based in Mumbai, focused on fintech and AI products. Selected work, experience and contact details.">
+
+  <meta name="theme-color" content="#0E0E10">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Theme: runs before the CSS paints so the page never flashes the wrong theme.
+       Dark is the default; a saved choice (localStorage "theme") overrides it. -->
+  <script>
+    (function () {
+      var theme = 'dark';
+      try { if (localStorage.getItem('theme') === 'light') theme = 'light'; } catch (e) {}
+      var root = document.documentElement;
+      root.setAttribute('data-theme', theme);
+      root.className = root.className.replace('no-js', 'js'); // enables the fade-in animation
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#FAFAF9' : '#0E0E10');
+    })();
+  </script>
+
+  <!-- Open Graph (LinkedIn / social previews) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jyoti Kamble · UX designer, fintech &amp; AI">
+  <meta property="og:description" content="UX designer based in Mumbai, focused on fintech and AI products. Open to new roles.">
+  <!-- EDIT: once the site is live, uncomment these two lines and use FULL absolute URLs.
+       A 1200×630 image works best for LinkedIn. -->
+  <!-- <meta property="og:url" content="https://[ADD-your-site-url]/"> -->
+  <!-- <meta property="og:image" content="https://[ADD-your-site-url]/assets/images/og-image.jpg"> -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Geist (text) + Geist Mono (labels). Falls back to Inter / JetBrains Mono / system. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page">
+
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <a href="#top" class="avatar avatar--sm" aria-label="Jyoti Kamble, back to top">
+        <span aria-hidden="true">JK</span>
+      </a>
+      <div class="topbar-right">
+        <nav aria-label="Primary">
+          <ul class="nav">
+            <li><a href="#work">Work</a></li>
+            <li aria-hidden="true" class="nav-dot">·</li>
+            <li><a href="#experience">Experience</a></li>
+            <li aria-hidden="true" class="nav-dot">·</li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <!-- Theme toggle: shows a sun in dark mode (switch to light) and a moon in light mode -->
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ============ HERO ============ -->
+      <section class="row hero reveal" id="top" aria-labelledby="name">
+        <div class="row-label">
+          <div class="avatar avatar--lg" aria-hidden="true">
+            <span>JK</span>
+            <i class="status-dot"></i>
+          </div>
+        </div>
+
+        <div class="row-body">
+          <!-- EDIT: your name -->
+          <h1 id="name" class="name">Jyoti Kamble</h1>
+          <p class="subtitle">UX Designer</p>
+
+          <ul class="meta" aria-label="Status and location">
+            <li class="pill"><i class="status-dot status-dot--inline" aria-hidden="true"></i>Open to new roles</li>
+            <li class="meta-item">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Mumbai, India
+            </li>
+            <li class="meta-item">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span><time id="local-time">--:--</time> local</span>
+            </li>
+          </ul>
+
+          <!-- EDIT: intro paragraph. The <mark class="hl"> gives a phrase the orange underline. -->
+          <p class="intro">
+            I design clear, calm interfaces for <mark class="hl">fintech and AI products</mark>, where people
+            need to understand what a system is doing before they trust it. Most recently I designed
+            enterprise fintech and analytics platforms at Solytics Partners, and my master's thesis looks at how
+            non-technical people can work with agentic AI. I'm open to my next UX role.
+          </p>
+
+          <div class="actions">
+            <div class="actions-main">
+              <button type="button" class="btn btn--primary" data-copy-email>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="btn-label" data-label="Copy email">Copy email</span>
+              </button>
+              <!-- EDIT: drop your CV at assets/resume.pdf -->
+              <a class="btn btn--secondary" href="assets/resume.pdf" target="_blank" rel="noopener">View CV</a>
+            </div>
+            <div class="actions-social">
+              <!-- EDIT: your LinkedIn and Behance URLs -->
+              <a class="icon-btn" href="https://www.linkedin.com/in/jyoti-kamble-66343520a/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              </a>
+              <a class="icon-btn" href="https://www.behance.net/jyotikamble2" target="_blank" rel="noopener" aria-label="Behance portfolio (opens in a new tab)">
+                <svg aria-hidden="true" width="22" height="22" viewBox="1.5 3 21 18" fill="currentColor"><path d="M8.23 11.52c.86-.41 1.3-1.04 1.3-1.88 0-1.68-1.25-2.09-2.7-2.09H2.9v8.86h4.06c1.52 0 2.95-.73 2.95-2.43 0-1.05-.5-1.82-1.68-2.46ZM4.73 9.07h1.73c.66 0 1.26.19 1.26.96 0 .72-.47 1-1.12 1H4.73V9.07Zm1.96 5.83H4.73v-2.44h2c.81 0 1.32.34 1.32 1.2 0 .84-.61 1.24-1.36 1.24Zm8.58-5.6c-2.06 0-3.46 1.55-3.46 3.58 0 2.1 1.32 3.55 3.46 3.55 1.62 0 2.67-.73 3.18-2.28h-1.65c-.18.58-.91.88-1.47.88-1.09 0-1.66-.64-1.66-1.72h4.9c.08-2.17-1.13-4.01-3.3-4.01Zm-1.6 2.83c.06-.89.65-1.45 1.54-1.45.93 0 1.4.55 1.48 1.45h-3.02Zm-.37-4.36h3.92v.95h-3.92v-.95Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="noscript">Some sections (work, experience, tools) need JavaScript to display.</p>
+      </noscript>
+
+      <!-- ============ SELECTED WORK (filled from PROJECTS in js/main.js) ============ -->
+      <section class="row reveal" id="work" aria-labelledby="work-title">
+        <div class="row-label">
+          <h2 id="work-title" class="label">Selected work</h2>
+          <p class="sublabel">2023 – 2026</p>
+        </div>
+        <div class="row-body">
+          <ul class="work-grid" id="work-grid"></ul>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="row reveal" id="about" aria-labelledby="about-title">
+        <div class="row-label">
+          <h2 id="about-title" class="label">About</h2>
+        </div>
+        <div class="row-body prose">
+          <!-- EDIT: about paragraphs -->
+          <p>
+            I'm a UX designer with 1+ years of experience designing digital products across fintech,
+            wellness and enterprise domains. I've worked on user research, competitor analysis, user
+            flows, wireframes and interface design, with an interest in simplifying complex workflows
+            and creating intuitive user experiences.
+          </p>
+          <p>
+            I'm also exploring AI-powered design workflows and tools to make the design process more
+            efficient.
+          </p>
+          <p class="process" aria-label="Process: Research, Define, Ideate, Prototype, Test">
+            Research <span aria-hidden="true">→</span> Define <span aria-hidden="true">→</span> Ideate <span aria-hidden="true">→</span> Prototype <span aria-hidden="true">→</span> Test
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE (filled from ROLES in js/main.js) ============ -->
+      <section class="row reveal" id="experience" aria-labelledby="experience-title">
+        <div class="row-label">
+          <h2 id="experience-title" class="label">Experience</h2>
+          <p class="sublabel" id="experience-total"></p>
+        </div>
+        <div class="row-body">
+          <ol class="timeline" id="experience-list"></ol>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATION (filled from EDUCATION in js/main.js) ============ -->
+      <section class="row reveal" id="education" aria-labelledby="education-title">
+        <div class="row-label">
+          <h2 id="education-title" class="label">Education</h2>
+        </div>
+        <div class="row-body">
+          <ol class="timeline timeline--compact" id="education-list"></ol>
+        </div>
+      </section>
+
+      <!-- ============ TOOLS (filled from TOOLS in js/main.js) ============ -->
+      <section class="row reveal" id="tools" aria-labelledby="tools-title">
+        <div class="row-label">
+          <h2 id="tools-title" class="label">Tools</h2>
+        </div>
+        <div class="row-body">
+          <div class="tool-groups" id="tools-list"></div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="row reveal" id="contact" aria-labelledby="contact-title">
+        <div class="row-label">
+          <h2 id="contact-title" class="label">Contact</h2>
+        </div>
+        <div class="row-body">
+          <!-- EDIT: contact invitation -->
+          <p class="contact-lead">Hiring for a UX role, or working on a fintech or AI product? I'd like to hear from you.</p>
+          <div class="email-box">
+            <a class="email-text" href="#" data-email-link><span data-email>jyotilkamble23@gmail.com</span></a>
+            <button type="button" class="btn btn--secondary btn--copy" data-copy-email>
+              <span class="btn-label" data-label="Copy">Copy</span>
+            </button>
+          </div>
+          <p class="muted-note">Usually replies within a day, IST.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <p>© <span id="year">2026</span> Jyoti Kamble</p>
+      <!-- EDIT: last updated date -->
+      <p class="mono">Last updated Dec 2026</p>
+    </footer>
+  </div>
+
+  <!-- Screen-reader announcements (e.g. "Email copied") -->
+  <p class="sr-only" role="status" aria-live="polite" id="live-region"></p>
+</body>
+</html>
