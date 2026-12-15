@@ -12,7 +12,7 @@ const CONFIG = {
 
   // Your resume (Google Drive). Used by the "View resume" button.
   // Paste any Drive share link: /edit, /preview or ?usp=sharing are cleaned to the /view version.
-  resumeUrl: "https://drive.google.com/file/d/1-FM5QAoyYQeI8RtCj4347YHEscPe-KQy/view",
+  resumeUrl: "https://drive.google.com/file/d/1ocAl3aPeh3kVpIiAjQgrj48miTXH3V5v/view",
 };
 
 /* ---------------------------------------------------------
