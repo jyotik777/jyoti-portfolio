@@ -788,8 +788,8 @@ a.card:focus-visible { outline-offset: 6px; }
   /* Toolbar: wide bar, six equal items, icon with a small label underneath */
   .toolbar-wrap { padding: 0; }
   .toolbar {
-    width: calc(100% - 24px);
-    max-width: 420px;
+    width: calc(100% - 48px);
+    max-width: 360px;
     margin: 0 auto;
     gap: 2px;
     padding: 6px;
@@ -801,7 +801,9 @@ a.card:focus-visible { outline-offset: 6px; }
     gap: 4px;
     width: auto;
     height: auto;
-    min-width: 44px;
+    /* Never narrower than the label: "Experience" (≈52px) gets a few px more than
+       the others on screens under ~400px; elsewhere all six are equal. */
+    min-width: max-content;
     min-height: 48px;
     padding: 8px 2px;
   }
