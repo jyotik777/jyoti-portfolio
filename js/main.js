@@ -191,8 +191,6 @@ function renderProjects() {
   if (!grid) return;
 
   PROJECTS.forEach((project, i) => {
-    const frameNo = String(i + 1).padStart(2, "0");
-
     const thumb = el("div", { class: "card-thumb" }, [
       el("span", { class: "card-thumb-fallback", "aria-hidden": "true" }, project.title),
     ]);
@@ -220,30 +218,34 @@ function renderProjects() {
       i === 0 ? el("span", { class: "pin", "aria-hidden": "true" }, "1") : null,
     ]);
 
+    const hasLink = /^https?:\/\//.test(project.url || "");
+
     const body = [
-      el("p", { class: "frame-name", "aria-hidden": "true" }, `Frame ${frameNo} — ${project.title}`),
       media,
       el("div", { class: "card-row" }, [
         el("h3", { class: "card-title" }, project.title),
         project.tags && project.tags.length ? el("span", { class: "card-tag" }, project.tags.join(" · ")) : null,
       ]),
       el("p", { class: "card-desc" }, project.description),
+      // Visible cue that the card opens the case study
+      hasLink
+        ? el("span", { class: "card-cta", "aria-hidden": "true" }, "View case study ↗")
+        : null,
     ];
 
-    const hasLink = /^https?:\/\//.test(project.url || "");
+    // aria-label gives the whole card one short name, so the title is read once
     const card = hasLink
-      ? el("a", { class: "card", href: project.url, target: "_blank", rel: "noopener" }, [
-          ...body,
-          el("span", { class: "sr-only" }, " (opens Behance case study in a new tab)"),
-        ])
+      ? el("a", {
+          class: "card",
+          href: project.url,
+          target: "_blank",
+          rel: "noopener",
+          "aria-label": `${project.title} case study on Behance (opens in a new tab)`,
+        }, body)
       : el("div", { class: "card" }, body);
 
     grid.append(el("li", {}, card));
   });
-
-  // "4 frames · 2023 – 2026" in the section heading
-  const count = $("#frame-count");
-  if (count) count.textContent = `${PROJECTS.length} frame${PROJECTS.length === 1 ? "" : "s"}`;
 }
 
 /* ---------- Render: Experience ---------- */

@@ -215,6 +215,9 @@ main:focus { outline: none; }
   margin: 0 4px;
   background: var(--line);
 }
+/* Labels that only show on one size ("Theme", "Contact" on mobile; "Get in touch" on desktop).
+   display:none also removes the hidden one from the accessible name. */
+.tb-label--mobile { display: none; }
 .tb-cta,
 .tb-cta:hover { background: var(--btn-bg); color: var(--btn-fg); }
 .tb-cta:hover { opacity: 0.88; }
@@ -237,7 +240,7 @@ main:focus { outline: none; }
   position: absolute;
   left: -1.5px;
   bottom: calc(100% + 6px);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   font-weight: 500;
   color: var(--blue-text);
@@ -263,7 +266,7 @@ main:focus { outline: none; }
   border-radius: 4px;
   background: var(--blue);
   color: #FFFFFF;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
   font-weight: 500;
   white-space: nowrap;
@@ -279,7 +282,7 @@ main:focus { outline: none; }
   position: absolute;
   left: -1px;
   bottom: calc(100% + 6px);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   font-weight: 500;
   color: var(--purple-text);
@@ -300,7 +303,7 @@ main:focus { outline: none; }
   margin: 14px 0 0 -2px;
   padding: 2px 7px;
   border-radius: 4px 999px 999px 999px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   font-weight: 600;
   white-space: nowrap;
@@ -447,20 +450,20 @@ main:focus { outline: none; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--fg);
 }
-.sec-title svg { color: var(--muted); }
-.sec-meta,
+.sec-title svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--muted); }
 .sec-sub {
+  margin-top: 8px;
+  padding-left: 30px;          /* lines up with the heading text, past the 20px icon + gap */
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--faint);
 }
-.sec-sub { margin-top: 6px; padding-left: 26px; }
 
 /* 12-col split: heading 4 cols, content 8 */
 .split {
@@ -479,13 +482,6 @@ main:focus { outline: none; }
   gap: 48px 32px;
 }
 .card { display: block; color: inherit; }
-.frame-name {
-  margin-bottom: 8px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--muted);
-  transition: color var(--t) var(--ease);
-}
 .card-media { position: relative; }
 .card-thumb {
   position: relative;
@@ -526,8 +522,8 @@ main:focus { outline: none; }
 }
 a.card:hover .card-thumb::after,
 a.card:focus-visible .card-thumb::after { opacity: 1; }
-a.card:hover .frame-name,
-a.card:focus-visible .frame-name { color: var(--blue-text); }
+a.card:hover .card-cta,
+a.card:focus-visible .card-cta { color: var(--blue-text); }
 a.card:hover .card-thumb img { transform: scale(1.02); }
 a.card:focus-visible { outline-offset: 6px; }
 
@@ -580,6 +576,17 @@ a.card:focus-visible { outline-offset: 6px; }
   color: var(--muted);
   font-size: 0.9375rem;
   line-height: 1.55;
+}
+.card-cta {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--t) var(--ease);
 }
 
 /* ---------- 8. About ---------- */
@@ -726,14 +733,14 @@ a.card:focus-visible { outline-offset: 6px; }
   padding: 12px 24px;
   border: 0;
   border-radius: 12px;
-  background: var(--blue);
-  color: #FFFFFF;
+  background: var(--btn-bg);   /* same dark primary style as the hero button */
+  color: var(--btn-fg);
   font-size: 1.0625rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color var(--t) var(--ease), transform var(--t) var(--ease);
+  transition: opacity var(--t) var(--ease), transform var(--t) var(--ease);
 }
-.btn-email:hover { background: #095EA8; }
+.btn-email:hover { opacity: 0.88; }
 .btn-email:active { transform: translateY(1px); }
 .btn-email-address { overflow-wrap: anywhere; }
 .btn-email-sep { opacity: 0.7; }
@@ -778,15 +785,21 @@ a.card:focus-visible { outline-offset: 6px; }
 @media (max-width: 860px) {
   :root { --pad: 20px; }
 
-  /* Toolbar: icons only (labels stay for screen readers), 44px tap targets */
-  .tb-item { height: 44px; min-width: 44px; padding: 0 12px; }
-  .tb-icon { width: 44px; padding: 0; }
-  .tb-label {
-    position: absolute;
-    width: 1px; height: 1px;
-    overflow: hidden; clip: rect(0 0 0 0);
-    white-space: nowrap;
+  /* Toolbar: icon with a small label underneath; every item at least 44px wide and tall */
+  .toolbar { gap: 0; padding: 4px; }
+  .tb-item {
+    flex-direction: column;
+    gap: 3px;
+    height: auto;
+    min-height: 48px;
+    min-width: 44px;
+    padding: 6px 4px 5px;
   }
+  .tb-icon { width: auto; padding: 6px 4px 5px; }
+  .tb-label { font-size: 10px; line-height: 1.2; font-weight: 500; }
+  .tb-label--mobile { display: block; }
+  .tb-label--desktop { display: none; }
+  .tb-divider { height: 28px; margin: 0 3px; }
 
   .hero { padding-top: 56px; padding-bottom: 0; }
   .hero-grid,
@@ -812,14 +825,8 @@ a.card:focus-visible { outline-offset: 6px; }
 
   .contact { padding-top: 64px; }
   .contact-title { font-size: 34px; }
+  .sec-title { font-size: 24px; }
   .btn-email { width: 100%; padding: 12px 16px; }
-}
-
-/* Small phones: tighten toolbar so 6 items fit */
-@media (max-width: 380px) {
-  .toolbar { gap: 0; padding: 4px; }
-  .tb-item { padding: 0 10px; }
-  .tb-divider { margin: 0 2px; }
 }
 
 /* =========================================================

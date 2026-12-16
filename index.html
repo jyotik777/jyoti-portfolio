@@ -86,11 +86,14 @@
       <button type="button" class="tb-item tb-icon" id="theme-toggle" aria-label="Switch to dark theme">
         <svg class="icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
         <svg class="icon-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <!-- Visible on mobile only; the button's name comes from aria-label -->
+        <span class="tb-label tb-label--mobile" aria-hidden="true">Theme</span>
       </button>
       <span class="tb-divider" aria-hidden="true"></span>
       <a class="tb-item tb-cta" href="#contact">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        <span class="tb-label">Get in touch</span>
+        <span class="tb-label tb-label--desktop">Get in touch</span>
+        <span class="tb-label tb-label--mobile">Contact</span>
       </a>
     </nav>
   </header>
@@ -138,13 +141,13 @@
             </p>
 
             <div class="actions">
-              <button type="button" class="btn btn--primary" data-copy-email>
+              <!-- Main action. The link comes from CONFIG.resumeUrl in js/main.js;
+                   the href here is a fallback for visitors without JavaScript. -->
+              <a class="btn btn--primary" href="https://drive.google.com/file/d/1ocAl3aPeh3kVpIiAjQgrj48miTXH3V5v/view" target="_blank" rel="noopener noreferrer" data-resume-link>View resume <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+              <button type="button" class="btn btn--secondary" data-copy-email>
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span class="btn-label" data-label="Copy email">Copy email</span>
               </button>
-              <!-- Resume button: the link comes from CONFIG.resumeUrl in js/main.js.
-                   The href here is a fallback for visitors without JavaScript. -->
-              <a class="btn btn--secondary" href="https://drive.google.com/file/d/1ocAl3aPeh3kVpIiAjQgrj48miTXH3V5v/view" target="_blank" rel="noopener noreferrer" data-resume-link>View resume</a>
               <!-- EDIT: your LinkedIn and Behance URLs -->
               <a class="icon-btn" href="https://www.linkedin.com/in/jyoti-kamble-66343520a/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)">
                 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
@@ -174,9 +177,41 @@
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           Selected work
         </h2>
-        <p class="sec-meta"><span id="frame-count">4 frames</span> · 2023 – 2026</p>
       </div>
       <ul class="work-grid" id="work-grid"></ul>
+    </section>
+
+    <!-- ============ EXPERIENCE (filled from ROLES in js/main.js) ============ -->
+    <section class="section container split reveal" id="experience" data-nav="experience" aria-labelledby="experience-title">
+      <div class="split-head">
+        <h2 id="experience-title" class="sec-title">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+          Experience
+        </h2>
+        <p class="sec-sub" id="experience-total"></p>
+      </div>
+      <div class="split-body">
+        <div class="panel">
+          <p class="panel-head" aria-hidden="true"><i class="panel-dot"></i>Layers</p>
+          <ol class="layers" id="experience-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION (filled from EDUCATION in js/main.js) ============ -->
+    <section class="section container split reveal" id="education" data-nav="experience" aria-labelledby="education-title">
+      <div class="split-head">
+        <h2 id="education-title" class="sec-title">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+          Education
+        </h2>
+      </div>
+      <div class="split-body">
+        <div class="panel">
+          <p class="panel-head" aria-hidden="true"><i class="panel-dot"></i>Layers</p>
+          <ol class="layers" id="education-list"></ol>
+        </div>
+      </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
@@ -222,41 +257,8 @@
       </div>
       <div class="split-body">
         <div class="panel">
-          <p class="panel-head"><i class="panel-dot" aria-hidden="true"></i>Assets</p>
+          <p class="panel-head" aria-hidden="true"><i class="panel-dot"></i>Assets</p>
           <div class="panel-body" id="tools-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE (filled from ROLES in js/main.js) ============ -->
-    <section class="section container split reveal" id="experience" data-nav="experience" aria-labelledby="experience-title">
-      <div class="split-head">
-        <h2 id="experience-title" class="sec-title">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
-          Experience
-        </h2>
-        <p class="sec-sub" id="experience-total"></p>
-      </div>
-      <div class="split-body">
-        <div class="panel">
-          <p class="panel-head"><i class="panel-dot" aria-hidden="true"></i>Layers</p>
-          <ol class="layers" id="experience-list"></ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EDUCATION (filled from EDUCATION in js/main.js) ============ -->
-    <section class="section container split reveal" id="education" data-nav="experience" aria-labelledby="education-title">
-      <div class="split-head">
-        <h2 id="education-title" class="sec-title">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
-          Education
-        </h2>
-      </div>
-      <div class="split-body">
-        <div class="panel">
-          <p class="panel-head"><i class="panel-dot" aria-hidden="true"></i>Layers</p>
-          <ol class="layers" id="education-list"></ol>
         </div>
       </div>
     </section>
@@ -273,7 +275,7 @@
         <i class="handle handle--br" aria-hidden="true"></i>
       </div>
       <!-- EDIT: contact invitation -->
-      <p class="contact-lead">Hiring for a UX role, or working on a fintech or AI product? I'd like to hear from you.</p>
+      <p class="contact-lead">Hiring for a UX role? I'd like to hear from you.</p>
 
       <button type="button" class="btn-email" data-copy-email>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>

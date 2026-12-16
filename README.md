@@ -17,7 +17,7 @@ Your resume isn't stored in the project. It's a Google Drive link set in `js/mai
 - **Email:** edit `CONFIG.email` at the top of `js/main.js`.
 - **Resume:** edit `CONFIG.resumeUrl` at the top of `js/main.js`. Every "View resume" link on the page uses it.
 - **LinkedIn / Behance buttons:** change the two `href` values next to the `<!-- EDIT: your LinkedIn and Behance URLs -->` comment.
-- **Colours/fonts:** edit the tokens at the top of `css/styles.css`. `:root` holds the light "Stone" theme (the default); `:root[data-theme="dark"]` holds the dark theme. The fixed Figma colours (selection blue, button blue, dashed purple, cursors) are in `:root` too.
+- **Colours/fonts:** edit the tokens at the top of `css/styles.css`. `:root` holds the light theme (the default); `:root[data-theme="dark"]` holds the dark theme. The fixed Figma colours (selection blue, toolbar highlight blue, dashed purple, cursors) are in `:root` too.
 - **Themes:** visitors switch with the moon/sun button in the floating toolbar. Their choice is saved in their browser; first-time visitors get light. The pink cursor's name tag uses #C81E6A rather than #E0317F, because white text on #E0317F is only 4.3:1 (WCAG AA needs 4.5:1).
 - **Toolbar highlight:** each section has `data-nav="…"`, matching a toolbar link's `data-nav-link`. Tools counts as About and Education as Experience.
 
