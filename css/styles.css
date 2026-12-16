@@ -77,13 +77,15 @@
   --hl: rgba(13, 153, 255, 0.32);
 }
 
-/* Smooth colour fade while switching themes (class added briefly by JS) */
+/* Smooth colour fade while switching themes (class added briefly by JS).
+   Only these three properties fade, all with the same duration, easing and no delay,
+   so text and its background always move together. Icons use currentColor, so they
+   follow `color`. Everything else (shadows, dots) switches instantly. */
 .theme-fade,
 .theme-fade *,
 .theme-fade *::before,
 .theme-fade *::after {
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease,
-              fill 200ms ease, stroke 200ms ease, box-shadow 200ms ease !important;
+  transition: background-color 200ms ease 0s, color 200ms ease 0s, border-color 200ms ease 0s !important;
 }
 
 /* ---------- 2. Base ---------- */
@@ -309,12 +311,16 @@ main:focus { outline: none; }
 .cursor--green .cursor-tag { background: var(--green-cursor); color: #0E0E10; }
 
 /* ---------- 5. Hero ---------- */
-.hero { padding-top: 104px; padding-bottom: 88px; }
+/* Bottom padding is 0: the gap to "Selected work" is the normal section spacing. */
+.hero { padding-top: 104px; padding-bottom: 0; }
 .hero-grid {
   display: grid;
-  grid-template-columns: auto minmax(0, 460px);
-  column-gap: 112px;
+  /* Name hugs its width; the intro fills the rest. The 360px floor stops the intro
+     getting squeezed on narrow desktops (861–1100px): the name wraps instead. */
+  grid-template-columns: auto minmax(360px, 1fr);
+  column-gap: 96px;
   row-gap: 32px;
+  justify-content: start;
   align-items: end;
 }
 .hero-left { min-width: 0; }
@@ -782,14 +788,15 @@ a.card:focus-visible { outline-offset: 6px; }
     white-space: nowrap;
   }
 
-  .hero { padding-top: 72px; padding-bottom: 40px; }
+  .hero { padding-top: 56px; padding-bottom: 0; }
   .hero-grid,
   .split { grid-template-columns: minmax(0, 1fr); }
   .hero-left,
   .hero-right,
   .split-head,
   .split-body { grid-column: 1 / -1; }
-  .hero-grid { row-gap: 64px; }
+  /* "UX Designer" → intro box: 40px (the "Intro · Auto layout" label sits in this gap) */
+  .hero-grid { row-gap: 40px; }
 
   .pills { margin-bottom: 44px; }
   .name { font-size: 52px; }
@@ -797,13 +804,13 @@ a.card:focus-visible { outline-offset: 6px; }
   .cursor--pink { right: 4px; bottom: -44px; }
   .cursor--green { display: none; }
 
-  .section { padding-top: 88px; }
+  .section { padding-top: 64px; }
   .work-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .pin { right: -6px; }
 
   .about-lead { font-size: 21px; }
 
-  .contact { padding-top: 112px; }
+  .contact { padding-top: 64px; }
   .contact-title { font-size: 34px; }
   .btn-email { width: 100%; padding: 12px 16px; }
 }
