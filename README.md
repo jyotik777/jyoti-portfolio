@@ -12,13 +12,14 @@ assets/images/      project thumbnails
 Your resume isn't stored in the project. It's a Google Drive link set in `js/main.js` (see below).
 
 ## Editing text
-- **Hero intro, About, Contact text, name, footer:** edit `index.html` and look for `<!-- EDIT: ... -->` comments. The orange underline goes on whatever you wrap in `<mark class="hl">…</mark>`.
+- **Hero intro, About, Contact text, name, footer:** edit `index.html` and look for `<!-- EDIT: ... -->` comments. The blue highlight goes on whatever you wrap in `<mark class="hl">…</mark>`. The Figma-style labels ("Heading / Display", "◇ Intro · Auto layout", cursors and so on) are decoration, hidden from screen readers.
 - **Your name and headline** appear in `<title>`, the `og:` / `twitter:` preview tags, the `<h1>` and the footer. If you change them, update them in all of those places.
 - **Email:** edit `CONFIG.email` at the top of `js/main.js`.
 - **Resume:** edit `CONFIG.resumeUrl` at the top of `js/main.js`. Every "View resume" link on the page uses it.
 - **LinkedIn / Behance buttons:** change the two `href` values next to the `<!-- EDIT: your LinkedIn and Behance URLs -->` comment.
-- **Colours/fonts:** edit the tokens at the top of `css/styles.css`. `:root` holds the dark theme (the default); `:root[data-theme="light"]` holds the light theme.
-- **Themes:** visitors switch with the sun/moon button in the top bar. Their choice is saved in their browser; first-time visitors always get dark. In light mode, orange *text* uses `--accent-text` (#C2410C) and the green pill text uses `--success-text` (#166534). The brighter #E8590C and #16A34A would fail WCAG AA contrast as small text on a light background.
+- **Colours/fonts:** edit the tokens at the top of `css/styles.css`. `:root` holds the light "Stone" theme (the default); `:root[data-theme="dark"]` holds the dark theme. The fixed Figma colours (selection blue, button blue, dashed purple, cursors) are in `:root` too.
+- **Themes:** visitors switch with the moon/sun button in the floating toolbar. Their choice is saved in their browser; first-time visitors get light. The pink cursor's name tag uses #C81E6A rather than #E0317F, because white text on #E0317F is only 4.3:1 (WCAG AA needs 4.5:1).
+- **Toolbar highlight:** each section has `data-nav="…"`, matching a toolbar link's `data-nav-link`. Tools counts as About and Education as Experience.
 
 ## Add, remove or reorder a project
 In `js/main.js`, edit the `PROJECTS` array. Each card is one object:
@@ -42,7 +43,7 @@ In `js/main.js`, add an object to `ROLES`. Use `"YYYY-MM"` dates; set `end: ""` 
 ```
 
 ## Images and resume
-- Put thumbnails in `assets/images/` and set each project's `image` path in `PROJECTS` (currently `gym-agent.jpg`, `bookbuddy.jpg`, `ting.jpg` and `betteralt.jpg`). Cards crop images to 16:10, so a 1600×1000 image fits exactly. For other shapes, add `position: "center top"` (or similar) to a project to choose which part stays visible. Compress images first (e.g. squoosh.app); under ~200 KB each keeps the site fast. A tinted placeholder shows until an image exists.
+- Put thumbnails in `assets/images/` and set each project's `image` path in `PROJECTS` (currently `gym-agent.jpg`, `bookbuddy.jpg`, `ting.jpg` and `betteralt.jpg`). Cards crop images to 4:3, so a 1600×1200 image fits exactly. For other shapes, add `position: "center top"` (or similar) to a project to choose which part stays visible, or `fit: "contain", bg: "#000"` to show the whole image on a background colour (used for BetterAlt). Compress images first (e.g. squoosh.app); under ~200 KB each keeps the site fast. A tinted placeholder shows until an image exists.
 - **Resume (Google Drive):** the "View resume" button in the hero opens `CONFIG.resumeUrl` in a new tab.
   - **To update the resume itself:** in Drive, right-click the file → *File information → Manage versions → Upload new version*. The link stays the same, so the site needs no change.
   - **To point at a different file:** paste its share link into `resumeUrl`. Links ending in `/edit`, `/preview` or `?usp=sharing` are cleaned to the `/view` form automatically.

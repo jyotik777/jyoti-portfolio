@@ -17,11 +17,14 @@ const CONFIG = {
 
 /* ---------------------------------------------------------
    2. PROJECTS — one object per card, shown in this order.
+   Each card shows "Frame 01 — Title" above a 4:3 thumbnail.
    image: path inside assets/images/ (a tinted box shows if missing)
    url:   Behance case study link. Leave "" and the card won't be a link.
    position (optional): which part of the image stays visible when it's
-          cropped to the 16:10 card, e.g. "center top". Default "center".
-   tags (optional): small labels shown under the description.
+          cropped to 4:3, e.g. "center top". Default "center".
+   fit (optional): "contain" shows the whole image (letterboxed) instead of
+          cropping; set bg to colour the empty space, e.g. bg: "#000".
+   tags: short label(s) shown on the right of the title.
    --------------------------------------------------------- */
 const PROJECTS = [
   {
@@ -46,7 +49,7 @@ const PROJECTS = [
     description: "A website redesign for a design and creative agency.",
     image: "assets/images/ting.jpg",
     alt: "TING website redesign cover: a laptop showing the agency's new homepage",
-    tags: ["Website redesign"],
+    tags: ["Website"],
     url: "https://www.behance.net/gallery/221951869/TING-Website-Redesign",
   },
   {
@@ -54,6 +57,8 @@ const PROJECTS = [
     description: "Internship work: landing and product page redesigns.",
     image: "assets/images/betteralt.jpg",
     alt: "BetterAlt internship work cover with wireframe phone screens",
+    fit: "contain", // wide image: show it whole on black rather than cropping the title
+    bg: "#000",
     tags: ["Internship"],
     url: "https://www.behance.net/gallery/229043563/BetterAlt-UXUI-Internship-Work",
   },
@@ -185,10 +190,13 @@ function renderProjects() {
   const grid = $("#work-grid");
   if (!grid) return;
 
-  PROJECTS.forEach((project) => {
+  PROJECTS.forEach((project, i) => {
+    const frameNo = String(i + 1).padStart(2, "0");
+
     const thumb = el("div", { class: "card-thumb" }, [
       el("span", { class: "card-thumb-fallback", "aria-hidden": "true" }, project.title),
     ]);
+    if (project.bg) thumb.style.background = project.bg;
 
     if (project.image) {
       const img = el("img", {
@@ -196,22 +204,30 @@ function renderProjects() {
         loading: "lazy",
         decoding: "async",
         width: "1600",
-        height: "1000",
+        height: "1200",
       });
       // If the image is missing, remove it so the tinted placeholder shows.
       img.addEventListener("error", () => img.remove(), { once: true });
       if (project.position) img.style.objectPosition = project.position;
+      if (project.fit) img.style.objectFit = project.fit;
       img.src = project.image;
       thumb.append(img);
     }
 
-    const body = [
+    const media = el("div", { class: "card-media" }, [
       thumb,
-      el("h3", { class: "card-title" }, project.title),
+      // Yellow comment pin on the first card (decoration)
+      i === 0 ? el("span", { class: "pin", "aria-hidden": "true" }, "1") : null,
+    ]);
+
+    const body = [
+      el("p", { class: "frame-name", "aria-hidden": "true" }, `Frame ${frameNo} — ${project.title}`),
+      media,
+      el("div", { class: "card-row" }, [
+        el("h3", { class: "card-title" }, project.title),
+        project.tags && project.tags.length ? el("span", { class: "card-tag" }, project.tags.join(" · ")) : null,
+      ]),
       el("p", { class: "card-desc" }, project.description),
-      project.tags && project.tags.length
-        ? el("ul", { class: "tags card-tags", "aria-label": "Tags" }, project.tags.map((t) => el("li", { class: "tag" }, t)))
-        : null,
     ];
 
     const hasLink = /^https?:\/\//.test(project.url || "");
@@ -224,6 +240,10 @@ function renderProjects() {
 
     grid.append(el("li", {}, card));
   });
+
+  // "4 frames · 2023 – 2026" in the section heading
+  const count = $("#frame-count");
+  if (count) count.textContent = `${PROJECTS.length} frame${PROJECTS.length === 1 ? "" : "s"}`;
 }
 
 /* ---------- Render: Experience ---------- */
@@ -249,23 +269,20 @@ function renderExperience() {
     const endText = r.end ? formatYM(r.end) : "Present";
     const dates = r.start ? `${formatYM(r.start)} – ${endText}` : endText;
 
+    // One row in the "Layers" panel
     list.append(
-      el("li", { class: "item" }, [
-        el("div", { class: "item-head" }, [
-          el("h3", { class: "item-title" }, [
+      el("li", {}, [
+        el("div", { class: "layer-head" }, [
+          el("h3", { class: "layer-title" }, [
             r.role,
-            el("span", { class: "sep", "aria-hidden": "true" }, "·"),
-            el("span", { class: "sr-only" }, " at "),
-            el("span", { class: "org" }, r.company),
+            el("span", { class: "sr-only" }, " at"),
+            el("span", { class: "layer-org" }, ` · ${r.company}`),
           ]),
-          el("p", { class: "item-dates" }, [
-            el("span", {}, dates),
-            months ? el("span", { class: "item-duration" }, formatDuration(months)) : null,
-          ]),
+          el("p", { class: "layer-dates" }, months ? `${dates} · ${formatDuration(months)}` : dates),
         ]),
-        r.description ? el("p", { class: "item-desc" }, r.description) : null,
+        r.description ? el("p", { class: "layer-desc" }, r.description) : null,
         r.tags && r.tags.length
-          ? el("ul", { class: "tags", "aria-label": "Tags" }, r.tags.map((t) => el("li", { class: "tag" }, t)))
+          ? el("ul", { class: "chips", "aria-label": "Tags" }, r.tags.map((t) => el("li", { class: "chip" }, t)))
           : null,
       ])
     );
@@ -284,15 +301,13 @@ function renderEducation() {
   EDUCATION.forEach((e) => {
     const dates = e.start ? `${formatYM(e.start)} – ${formatYM(e.end)}` : formatYM(e.end, "");
     list.append(
-      el("li", { class: "item" }, [
-        el("div", { class: "item-head" }, [
-          el("h3", { class: "item-title" }, [
+      el("li", {}, [
+        el("div", { class: "layer-head" }, [
+          el("h3", { class: "layer-title" }, [
             e.title,
-            el("span", { class: "sep", "aria-hidden": "true" }, "·"),
-            el("span", { class: "sr-only" }, ", "),
-            el("span", { class: "org" }, e.org),
+            el("span", { class: "layer-org" }, ` · ${e.org}`),
           ]),
-          el("p", { class: "item-dates" }, el("span", {}, dates)),
+          el("p", { class: "layer-dates" }, dates),
         ]),
       ])
     );
@@ -307,7 +322,7 @@ function renderTools() {
     list.append(
       el("div", { class: "tool-group" }, [
         el("h3", { class: "tool-group-title" }, group),
-        el("ul", { class: "tags" }, items.map((tool) => el("li", { class: "tag" }, tool))),
+        el("ul", { class: "chips" }, items.map((tool) => el("li", { class: "chip" }, tool))),
       ])
     );
   });
@@ -411,7 +426,7 @@ function setupResumeLinks() {
   });
 }
 
-/* ---------- Theme toggle (dark default, choice saved in localStorage) ----------
+/* ---------- Theme toggle (light default, choice saved in localStorage) ----------
    The initial theme is applied by the inline script in <head> to avoid a flash. */
 function setupThemeToggle() {
   const btn = $("#theme-toggle");
@@ -422,12 +437,12 @@ function setupThemeToggle() {
   let fadeTimer;
 
   const syncButton = () => {
-    const isLight = root.getAttribute("data-theme") === "light";
-    btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+    const isDark = root.getAttribute("data-theme") === "dark";
+    btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
   };
 
   btn.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
 
     // Brief colour fade between themes (skipped for reduced motion)
     if (!reduce.matches) {
@@ -437,7 +452,7 @@ function setupThemeToggle() {
     }
 
     root.setAttribute("data-theme", next);
-    if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#FAFAF9" : "#0E0E10");
+    if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#0E0E10" : "#FAFAF9");
     try {
       localStorage.setItem("theme", next);
     } catch (e) {
@@ -447,6 +462,51 @@ function setupThemeToggle() {
   });
 
   syncButton();
+}
+
+/* ---------- Toolbar: highlight the section being read ----------
+   Sections carry data-nav="home|work|about|experience|contact"; toolbar links carry
+   the matching data-nav-link. Tools counts as About, Education as Experience. */
+function setupNavHighlight() {
+  const links = [...document.querySelectorAll("[data-nav-link]")];
+  const sections = [...document.querySelectorAll("section[data-nav]")];
+  if (!links.length || !sections.length) return;
+
+  const setActive = (key) => {
+    links.forEach((link) => {
+      const on = link.dataset.navLink === key;
+      link.classList.toggle("is-active", on);
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  // The current section is the last one whose top has passed 45% of the screen height.
+  // At the very bottom of the page, the last section wins (it may never reach that line).
+  const pick = () => {
+    const line = window.innerHeight * 0.45;
+    let current = sections[0];
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    });
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) current = sections[sections.length - 1];
+    setActive(current.dataset.nav);
+  };
+
+  // IntersectionObserver tells us when a section crosses the middle band…
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(pick, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((section) => observer.observe(section));
+  }
+  // …and a light scroll listener catches fast jumps (e.g. clicking a toolbar link).
+  let timer;
+  window.addEventListener("scroll", () => {
+    clearTimeout(timer);
+    timer = setTimeout(pick, 80);
+  }, { passive: true });
+
+  pick();
 }
 
 /* ---------- Reveal on scroll ---------- */
@@ -486,6 +546,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupClock();
   setupResumeLinks();
   setupThemeToggle();
+  setupNavHighlight();
   setupReveal();
 
   const year = $("#year");
