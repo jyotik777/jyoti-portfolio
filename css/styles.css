@@ -785,21 +785,31 @@ a.card:focus-visible { outline-offset: 6px; }
 @media (max-width: 860px) {
   :root { --pad: 20px; }
 
-  /* Toolbar: icon with a small label underneath; every item at least 44px wide and tall */
-  .toolbar { gap: 0; padding: 4px; }
-  .tb-item {
-    flex-direction: column;
-    gap: 3px;
-    height: auto;
-    min-height: 48px;
-    min-width: 44px;
-    padding: 6px 4px 5px;
+  /* Toolbar: wide bar, six equal items, icon with a small label underneath */
+  .toolbar-wrap { padding: 0; }
+  .toolbar {
+    width: calc(100% - 24px);
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 2px;
+    padding: 6px;
   }
-  .tb-icon { width: auto; padding: 6px 4px 5px; }
-  .tb-label { font-size: 10px; line-height: 1.2; font-weight: 500; }
+  .tb-item,
+  .tb-icon {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 4px;
+    width: auto;
+    height: auto;
+    min-width: 44px;
+    min-height: 48px;
+    padding: 8px 2px;
+  }
+  .tb-item svg { width: 18px; height: 18px; }
+  .tb-label { font-size: 10px; line-height: 1.2; font-weight: 500; white-space: nowrap; }
   .tb-label--mobile { display: block; }
   .tb-label--desktop { display: none; }
-  .tb-divider { height: 28px; margin: 0 3px; }
+  .tb-divider { display: none; }
 
   .hero { padding-top: 56px; padding-bottom: 0; }
   .hero-grid,
