@@ -448,7 +448,8 @@ function setupThemeToggle() {
     if (!reduce.matches) {
       root.classList.add("theme-fade");
       clearTimeout(fadeTimer);
-      fadeTimer = setTimeout(() => root.classList.remove("theme-fade"), 250);
+      // Remove once the 200ms CSS fade has finished, so hover transitions are normal again
+      fadeTimer = setTimeout(() => root.classList.remove("theme-fade"), 260);
     }
 
     root.setAttribute("data-theme", next);
