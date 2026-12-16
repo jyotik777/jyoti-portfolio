@@ -233,14 +233,15 @@ function renderProjects() {
         : null,
     ];
 
-    // aria-label gives the whole card one short name, so the title is read once
+    // One short name for the whole card, so the title is read once. It starts with the
+    // visible "View case study" text so voice control ("click View case study") works.
     const card = hasLink
       ? el("a", {
           class: "card",
           href: project.url,
           target: "_blank",
           rel: "noopener",
-          "aria-label": `${project.title} case study on Behance (opens in a new tab)`,
+          "aria-label": `View case study: ${project.title} on Behance (opens in a new tab)`,
         }, body)
       : el("div", { class: "card" }, body);
 
