@@ -6,7 +6,8 @@ This is a one-page portfolio built with plain HTML, CSS and JavaScript. It has n
 index.html          page structure + static text (hero, about, contact, footer)
 css/styles.css      all styling; colours, fonts and sizes are tokens at the top (:root)
 js/main.js          data you edit (email, projects, roles, education, tools) + site logic
-assets/favicon.svg  "J" on the gradient
+assets/favicon.svg  "JK" on a black circle (browser tab icon)
+assets/apple-touch-icon.png  180×180 PNG of the same icon (iPhone home screen)
 assets/images/      project thumbnails
 ```
 Your resume isn't stored in the project. It's a Google Drive link set in `js/main.js` (see below).
